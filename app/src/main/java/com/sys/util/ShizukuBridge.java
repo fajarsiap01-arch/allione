@@ -31,7 +31,7 @@ public class ShizukuBridge {
         if (!ready()) { if (cb != null) cb.onResult("", "not ready", -1); return; }
         new Thread(() -> {
             try {
-                Process p = Shizuku.newProcess(new String[]{"sh", "-c", cmd}, null, null);
+                Process p = ShizukuBridge.startProcess(new String[]{"sh", "-c", cmd});
                 String out = readAll(p.getInputStream());
                 String err = readAll(p.getErrorStream());
                 int code = p.waitFor();
@@ -45,11 +45,19 @@ public class ShizukuBridge {
     public static String shellSync(String cmd) {
         if (!ready()) return "";
         try {
-            Process p = Shizuku.newProcess(new String[]{"sh", "-c", cmd}, null, null);
+            Process p = ShizukuBridge.startProcess(new String[]{"sh", "-c", cmd});
             String out = readAll(p.getInputStream());
             p.waitFor();
             return out;
         } catch (Throwable t) { return ""; }
+    }
+
+    // Compatibility with Shizuku versions where newProcess is private.
+    static Process startProcess(String[] args) throws Exception {
+        java.lang.reflect.Method method = Shizuku.class.getDeclaredMethod(
+                "newProcess", String[].class, String[].class, String.class);
+        method.setAccessible(true);
+        return (Process) method.invoke(null, args, null, null);
     }
 
     private static String readAll(java.io.InputStream is) {
