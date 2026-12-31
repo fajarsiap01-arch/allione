@@ -113,7 +113,7 @@ public class FpsReader {
 
     private static String runDumpsys(String cmd) {
         try {
-            Process p = Shizuku.newProcess(new String[]{"sh", "-c", cmd}, null, null);
+            Process p = ShizukuBridge.startProcess(new String[]{"sh", "-c", cmd});
             StringBuilder sb = new StringBuilder();
             try (BufferedReader br = new BufferedReader(
                     new InputStreamReader(p.getInputStream()))) {
