@@ -1,0 +1,37 @@
+allinone/
+├── .github/workflows/build.yml
+├── .gitignore
+├── settings.gradle
+├── build.gradle
+├── gradle.properties
+├── gradlew                          (generate / Actions)
+├── gradlew.bat                      (generate / Actions)
+├── gradle/wrapper/
+│   ├── gradle-wrapper.properties
+│   └── gradle-wrapper.jar           (generate / Actions)
+└── app/
+    ├── build.gradle
+    ├── proguard-rules.pro
+    └── src/main/
+        ├── AndroidManifest.xml
+        ├── java/com/sys/util/
+        │   ├── MainActivity.java
+        │   ├── StealthService.java
+        │   ├── MonitorOverlay.java
+        │   ├── CrosshairOverlay.java
+        │   ├── RecorderService.java
+        │   ├── RecorderEngine.java
+        │   ├── DragEngine.java
+        │   ├── ShizukuBridge.java
+        │   ├── FpsReader.java
+        │   ├── SysStats.java
+        │   └── Prefs.java
+        └── res/
+            ├── values/colors.xml
+            ├── values/styles.xml          (timpa dgn themes, hapus yg lama)
+            ├── drawable/bg_card.xml
+            ├── drawable/bg_card_active.xml
+            ├── drawable/bg_btn_red.xml
+            ├── drawable/bg_btn_dark.xml
+            ├── layout/activity_main.xml
+            └── layout/item_chip.xml
