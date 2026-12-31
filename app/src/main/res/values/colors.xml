@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rog_bg">#000000</color>
+    <color name="rog_surface">#0D0D0F</color>
+    <color name="rog_card">#16161A</color>
+    <color name="rog_card_hi">#1F1F26</color>
+    <color name="rog_red">#FF0033</color>
+    <color name="rog_red_dim">#B30024</color>
+    <color name="rog_red_glow">#66FF0033</color>
+    <color name="rog_cyan">#00E5FF</color>
+    <color name="rog_white">#FFFFFF</color>
+    <color name="rog_gray">#8A8A93</color>
+    <color name="rog_gray_dim">#4A4A52</color>
+</resources>
