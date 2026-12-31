@@ -1,0 +1,5 @@
+-keep class com.sys.util.** { *; }
+-keep class rikka.shizuku.** { *; }
+-dontwarn rikka.shizuku.**
+-renamesourcefileattribute SourceFile
+-repackageclasses ''
